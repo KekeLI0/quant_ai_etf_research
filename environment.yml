@@ -1,0 +1,27 @@
+name: ai_quant
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - llvm-openmp
+  - pip:
+      - pandas
+      - numpy
+      - pyarrow
+      - pyyaml
+      - tqdm
+      - loguru
+      - akshare
+      - tushare
+      - baostock
+      - scikit-learn
+      - lightgbm
+      - vectorbt
+      - streamlit
+      - plotly
+      - jupyter
+      - requests
+      - beautifulsoup4
+      - lxml
+      - python-dotenv

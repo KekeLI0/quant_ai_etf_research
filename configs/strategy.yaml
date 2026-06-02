@@ -1,0 +1,78 @@
+benchmark:
+  code: "510300.SH"
+  name: "沪深300ETF"
+
+labeling:
+  primary_label: "label_outperform"
+  future_return_horizon_days: 1
+  optional_horizons_days:
+    - 5
+
+features:
+  rolling_windows:
+    - 3
+    - 5
+    - 20
+  factor_names:
+    - "ret_1d"
+    - "ret_3d"
+    - "ret_5d"
+    - "ret_20d"
+    - "volatility_5d"
+    - "volatility_20d"
+    - "volume_ratio_5d"
+    - "amount_ratio_5d"
+    - "ma5_gap"
+    - "ma20_gap"
+    - "high_low_range"
+    - "ret_5d_rank"
+    - "amount_rank"
+    - "volatility_rank"
+    - "momentum_rank"
+
+modeling:
+  split_policy: "time_based"
+  fixed_split:
+    train_end: "2023-12-31"
+    validation_start: "2024-01-01"
+    validation_end: "2024-12-31"
+    test_start: "2025-01-01"
+  fallback_split:
+    train_ratio: 0.60
+    validation_ratio: 0.20
+    test_ratio: 0.20
+  models:
+    - "logistic_regression"
+    - "random_forest"
+    - "lightgbm"
+
+backtest:
+  top_k:
+    - 3
+    - 5
+    - 10
+  rebalance_freq:
+    - "1d"
+    - "5d"
+  commission: 0.0003
+  slippage: 0.0005
+  execution_lag_days: 1
+
+cost_sensitivity:
+  commission:
+    - 0.0000
+    - 0.0003
+    - 0.0005
+    - 0.0010
+  slippage:
+    - 0.0000
+    - 0.0005
+    - 0.0010
+    - 0.0020
+
+paper_trading:
+  initial_cash: 1000000
+  top_k: 5
+  max_weight_per_asset: 0.25
+  commission: 0.0003
+  slippage: 0.0005

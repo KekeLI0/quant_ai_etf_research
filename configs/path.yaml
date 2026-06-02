@@ -1,0 +1,28 @@
+project_roots:
+  mac: "/Users/keke/coding/HPC/projects/quant_ai_etf_research"
+  hpc2: "/hpc2hdd/home/kli800/projects/quant_ai_etf_research"
+
+directories:
+  configs: "configs"
+  raw_data: "data/raw"
+  clean_data: "data/clean"
+  features: "data/features"
+  labels: "data/labels"
+  data_model: "data/model"
+  predictions: "data/predictions"
+  realtime: "data/realtime"
+  backtest: "data/backtest"
+  paper_trading: "data/paper_trading"
+  models: "models"
+  reports: "reports"
+  notebooks: "notebooks"
+  scripts: "scripts"
+  dashboard: "dashboard"
+
+files:
+  universe_config: "configs/universe.yaml"
+  data_source_config: "configs/data_source.yaml"
+  strategy_config: "configs/strategy.yaml"
+  path_config: "configs/path.yaml"
+  latest_signals: "data/realtime/latest_signals.csv"
+  portfolio_state: "data/paper_trading/portfolio_state.json"

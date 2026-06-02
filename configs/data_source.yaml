@@ -1,0 +1,68 @@
+project:
+  name: "Interactive AI Quant Research System for ETF Rotation"
+  market: "cn_etf"
+
+modes:
+  online:
+    description: "Mac local data collection with free network data sources."
+    enabled_by_default: true
+  offline:
+    description: "Local parquet/csv based research, training, backtest, and dashboard."
+    enabled_by_default: true
+
+historical_daily:
+  start_date: "2021-01-01"
+  end_date: "auto"
+  frequency: "daily"
+  primary_source: "akshare"
+  fallback_sources:
+    - "baostock"
+    - "tushare"
+  output_dir: "data/raw/daily"
+  file_format: "parquet"
+  required_fields:
+    - "datetime"
+    - "code"
+    - "open"
+    - "high"
+    - "low"
+    - "close"
+    - "volume"
+    - "amount"
+    - "source"
+
+trade_calendar:
+  primary_source: "tushare"
+  fallback_source: "akshare"
+  token_env_var: "TUSHARE_TOKEN"
+  output_path: "data/raw/trade_calendar.parquet"
+
+realtime_snapshot:
+  source: "akshare"
+  interval_minutes: 5
+  output_dir: "data/realtime"
+  trading_sessions:
+    - start: "09:30"
+      end: "11:30"
+    - start: "13:00"
+      end: "15:00"
+  required_fields:
+    - "capture_time"
+    - "code"
+    - "name"
+    - "last_price"
+    - "pct_chg"
+    - "volume"
+    - "amount"
+    - "turnover"
+    - "high"
+    - "low"
+    - "open"
+    - "pre_close"
+    - "source"
+
+request_policy:
+  retry_times: 3
+  retry_sleep_seconds: 2
+  timeout_seconds: 20
+  fail_on_empty_dataframe: true
